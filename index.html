@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1117">
+<meta name="description" content="GPEva – generator promptów dla Claude z podpowiedziami, jak oszczędzać tokeny. Działa offline.">
+<title>GPEva – generator promptów dla Claude</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="icon-192.png" alt="" width="30" height="30">
+  <h1>GP<span>Eva</span></h1>
+  <small class="sub">generator promptów dla Claude</small>
+</header>
+
+<main id="main"><p class="empty">Ładowanie…</p></main>
+
+<nav class="nav" aria-label="Nawigacja">
+  <button data-act="nav" data-v="wizard"><span>✨</span>Kreator</button>
+  <button data-act="nav" data-v="templates"><span>📚</span>Szablony</button>
+  <button data-act="nav" data-v="history"><span>🕘</span>Historia</button>
+  <button data-act="nav" data-v="config"><span>⚙️</span>Konfiguracja</button>
+</nav>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <h3>Zapisz szablon</h3>
+    <label class="fl">Nazwa<input id="dName" required maxlength="60"></label>
+    <label class="fl">Dla<select id="dTarget"></select></label>
+    <label class="fl">Typ zadania<select id="dType"></select></label>
+    <label class="fl">Treść (zmienne zapisuj jako {{NAZWA}})<textarea id="dText" rows="8" class="mono" required></textarea></label>
+    <div class="acts">
+      <button class="btn ghost" value="cancel" formnovalidate>Anuluj</button>
+      <button class="btn primary" value="ok">Zapisz</button>
+    </div>
+  </form>
+</dialog>
+
+<noscript><p class="empty">Włącz JavaScript, aby korzystać z GPEva.</p></noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
